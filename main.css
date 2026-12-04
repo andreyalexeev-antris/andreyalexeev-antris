@@ -292,6 +292,19 @@ footer {
     margin-bottom: 10px;
 }
 
+/* === Раздел "Изученное" === */
+.learned-box {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+}
+.learned-box p {
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
 /* === Оверлей с iframe для "Изученное" === */
 .iframe-overlay {
     display: none;
