@@ -40,3 +40,43 @@ lightbox.addEventListener('click', (e) => {
         lightbox.style.display = 'none';
     }
 });
+
+/* === Оверлей "Изученное" === */
+const openLearnedBtn = document.getElementById('openLearnedBtn');
+const closeLearnedBtn = document.getElementById('closeLearnedBtn');
+const learnedOverlay = document.getElementById('learnedOverlay');
+const learnedFrame = document.getElementById('learnedFrame');
+
+function openLearned() {
+    // Грузим iframe только при первом открытии (ленивая загрузка)
+    if (!learnedFrame.src) {
+        learnedFrame.src = 'Изученное/index.html';
+    }
+    learnedOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLearned() {
+    learnedOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+openLearnedBtn.addEventListener('click', openLearned);
+closeLearnedBtn.addEventListener('click', closeLearned);
+
+// Закрытие по клику на тёмный фон (вне «окна»)
+learnedOverlay.addEventListener('click', (e) => {
+    if (e.target === learnedOverlay) closeLearned();
+});
+
+// Закрытие по Esc
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && learnedOverlay.classList.contains('active')) {
+        closeLearned();
+    }
+});
+
+// Закрытие по кнопке «Назад» из самого конспекта (через postMessage)
+window.addEventListener('message', (e) => {
+    if (e.data === 'closeLearned') closeLearned();
+});
