@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Изученное — Конспект</title>
+<style>
+:root {
+    --bg-color: #0b0f19;
+    --card-bg: #161b26;
+    --text-main: #f0f4f8;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --border-color: #242b3d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding: 0 20px 50px;
+}
+
+/* Верхняя панель */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    margin-bottom: 24px;
+    background: rgba(11, 15, 25, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border-color);
+}
+.back-btn {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: #60a5fa;
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    white-space: nowrap;
+}
+.back-btn:hover {
+    background-color: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+.topbar h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+
+/* Контент */
+.container { max-width: 800px; margin: 0 auto; }
+
+section {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s ease;
+}
+section:hover { border-color: var(--accent); }
+
+h2 {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    line-height: 1.35;
+}
+.num {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+ul { list-style: none; padding-left: 0; }
+ul li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 12px;
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+ul li:last-child { margin-bottom: 0; }
+ul li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+ul li b,
+ul li strong { color: var(--text-main); font-weight: 600; }
+
+/* Вложенный список (технологии печати) */
+ul ul { margin-top: 8px; }
+ul ul li { font-size: 0.95rem; margin-bottom: 8px; }
+ul ul li::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: #60a5fa;
+    transform: rotate(45deg);
+    top: 10px;
+}
+
+/* Ссылка-источник */
+.src {
+    color: #60a5fa;
+    font-size: 0.75rem;
+    font-weight: 700;
+    vertical-align: super;
+    margin-left: 2px;
+}
+
+footer {
+    text-align: center;
+    padding: 24px 0 10px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <button class="back-btn" id="backBtn">← Назад на портфолио</button>
+    <h1>Изученное</h1>
+</div>
+
+<div class="container">
+
+    <section>
+        <h2><span class="num">1.</span> Миф об аддитивной революции и два мира геометрии</h2>
+        <ul>
+            <li><b>Эволюция, а не революция.</b> Обещания маркетологов о том, что 3D-принтеры закроют заводы и позволят печатать сложные устройства на кухне, не сбылись. На деле идёт сложная инженерная эволюция: главными остаются допуски, технические условия (ТУ) и ответственность. <span class="src">[1]</span></li>
+            <li><b>Мир художников (Mesh).</b> В программах вроде Blender или 3ds Max форма задаётся полигональной сеткой. Здесь важнее визуальная красота и обман глаза с помощью текстур и шейдеров. <span class="src">[1]</span></li>
+            <li><b>Мир инженеров (CAD).</b> В инженерных системах (SolidWorks, NX, КОМПАС-3D) форма описывается точной математикой через B-Rep или NURBS, а модель хранит дерево построения и допуски. Если конвертировать такую модель в STL для 3D-печати, математическая точность теряется и превращается в грубую аппроксимацию. <span class="src">[1]</span></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2><span class="num">2.</span> Пять столпов промышленности и переход к MBD</h2>
+        <ul>
+            <li><b>Цифровой поток.</b> Современная индустрия опирается на пять систем: CAD (проектирование), CAE (инженерный анализ и симуляции), CAM (подготовка программ для станков и слайсеры), PLM (управление жизненным циклом изделия) и MDM (управление мастер-данными предприятия). <span class="src">[1]</span></li>
+            <li><b>Конец бумажных чертежей.</b> Обычный 2D-чертёж работает как «испорченный телефон»: при переводе 3D-модели в проекции теряется смысл и возникают дорогие ошибки. Будущее за концепцией MBD (Model-Based Definition), когда все допуски, шероховатости и требования к термообработке (PMI) вшиваются прямо в 3D-модель. <span class="src">[1]</span></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2><span class="num">3.</span> Субтрактивное производство против аддитивного</h2>
+        <ul>
+            <li><b>Сильные стороны ЧПУ.</b> При фрезеровке или точении заготовка берётся из однородного сертифицированного материала с известной структурой зерна. Многоосевые станки дают микронную точность и полную повторяемость деталей. <span class="src">[1]</span></li>
+            <li><b>Реальность аддитивных технологий.</b> 3D-печать — это не «нажатие кнопки», а управление фазовыми переходами: материал создаётся прямо на столе в жёстких физических ограничениях. <span class="src">[1]</span></li>
+            <li><b>Основные технологии печати:</b>
+                <ul>
+                    <li><b>FDM / FFF.</b> Послойное наплавление пластиковой нити страдает от анизотропии: деталь прочна вдоль слоёв (XY), но легко расслаивается по вертикали (Z).</li>
+                    <li><b>SLA / DLP.</b> Фотополимерная печать даёт высокую точность, но детали продолжают реагировать на свет и кислород и со временем становятся хрупкими.</li>
+                    <li><b>SLS / SLM.</b> Лазерное спекание порошков позволяет создавать сложную геометрию без поддержек, но оборудование и материалы стоят очень дорого.</li>
+                    <li><b>DED и Binder Jetting.</b> Наплавка металла по принципу ЧПУ-сварки и струйная печать клеем по порошку с последующим запеканием. <span class="src">[1]</span></li>
+                </ul>
+            </li>
+            <li><b>Гибридные станки.</b> Самый эффективный промышленный путь объединяет оба подхода: станок сначала наплавляет металл методом DED, а затем фреза доводит поверхность до микронной точности. <span class="src">[1]</span></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2><span class="num">4.</span> Главные проблемы и экономика 3D-печати</h2>
+        <ul>
+            <li><b>Дорогая постобработка.</b> Деталь после принтера — это полуфабрикат. В пластике нужно вручную удалять поддержки, а металлические детали после SLM требуют отжига в печи для снятия внутренних напряжений, электроэрозионной резки и пескоструйной обработки. <span class="src">[1]</span></li>
+            <li><b>Экономика тиражей.</b> Аддитивка выгодна для уникальных, сложных или срочных деталей. При тираже свыше 1000 единиц литьё под давлением становится в разы быстрее и дешевле. <span class="src">[1]</span></li>
+            <li><b>Сложности сертификации.</b> В отличие от проката, в напечатанной детали могут возникнуть скрытые поры. Поэтому для допуска в авиацию приходится печатать партию, разрушать 99 деталей на тестах и просвечивать сотую на томографе. <span class="src">[1]</span></li>
+            <li><b>Термодинамика и материалы.</b> Гонка за скоростью печати мешает пластику нормально спекаться между слоями. Для простых макетов подходит PLA, а для нагруженных узлов нужны инженерные пластики вроде ABS, PETG, PEEK, Ultem или TPU. <span class="src">[1]</span></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2><span class="num">5.</span> История FDM, эволюция ПО и феномен Bambu Lab</h2>
+        <ul>
+            <li><b>От патентов к Open Source.</b> В 1989 году Скотт Крамп запатентовал FDM и основал Stratasys, на 20 лет закрыв технологию в дорогом промышленном сегменте. После истечения патента в 2009 году Адриан Боуер запустил проект RepRap, Йозеф Пруша создал массовый Prusa i3, а прошивка Marlin стала стандартом для 8-битных плат Arduino.</li>
+            <li><b>Архитектура Klipper.</b> Когда старые контроллеры перестали справляться со сложной математикой, появился Klipper. Он разделил задачи: мощный одноплатный компьютер (хост на Linux) просчитывает траектории и физику, а микроконтроллер (MCU) быстро исполняет команды.</li>
+            <li><b>Компенсационные алгоритмы.</b> Современные прошивки побеждают физику программно: автокалибровка стола, Input Shaping (гашение резонансных вибраций рамы в противофазе) и Pressure Advance (предсказание и компенсация инерции расплава пластика).</li>
+            <li><b>Bambu Lab против Klipper.</b> Выходцы из DJI взяли наработки Open Source, добавили лидары и закрыли экосистему под лозунгом «просто работает». Автор сравнивает это с арендой и собственной недвижимостью: Bambu Lab даёт удобство ценой полной зависимости от производителя, а Klipper требует изучения, но оставляет инженеру 100% контроля и свободы модернизации. <span class="src">[1]</span></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2><span class="num">6.</span> Будущее инженерии</h2>
+        <ul>
+            <li><b>Умные слайсеры и генеративный дизайн.</b> Слайсеры будущего будут симулировать тепловые потоки и напряжения в реальном времени. Инженеры перестанут чертить линии и начнут задавать граничные условия, а нейросети будут выращивать бионические детали без лишних сборочных узлов.</li>
+            <li><b>Градиентные материалы и встроенные датчики.</b> Принтеры научатся менять состав сплава прямо в процессе печати (например, от титана к керамике) и впечатывать тензодатчики с проводкой внутрь металла, делая детали «умными» с рождения.</li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>© 2026 Алексеев Андрей — раздел «Изученное»</footer>
+
+<script>
+    // Кнопка «Назад»: если мы внутри iframe — просим родителя закрыть оверлей,
+    // иначе (страница открыта напрямую) — обычный history.back().
+    document.getElementById('backBtn').addEventListener('click', function () {
+        if (window.parent !== window) {
+            window.parent.postMessage('closeLearned', '*');
+        } else {
+            history.back();
+        }
+    });
+</script>
+</body>
+</html>
